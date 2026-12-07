@@ -32,6 +32,7 @@ class ScheduleApiControllerTest {
                 .andExpect(jsonPath("$.conference")
                         .value("VegaCon 2027"))
                 .andExpect(jsonPath("$.sessions").isArray())
+                .andExpect(jsonPath("$.sessions.length()").value(3))
                 .andExpect(jsonPath("$.sessions[0].title")
                         .value("Building APIs with Spring Boot"))
                 .andExpect(jsonPath("$.sessions[0].speaker")
@@ -39,6 +40,10 @@ class ScheduleApiControllerTest {
                 .andExpect(jsonPath("$.sessions[0].room")
                         .value("Main Hall"))
                 .andExpect(jsonPath("$.sessions[0].startsAt")
-                        .value("2027-06-09T10:00:00"));
+                        .value("2027-06-09T10:00:00"))
+                .andExpect(jsonPath("$.sessions[1].title")
+                        .value("Testing Spring Applications"))
+                .andExpect(jsonPath("$.sessions[2].title")
+                        .value("Java Concurrency in Practice"));
     }
 }
