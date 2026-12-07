@@ -1,0 +1,32 @@
+# Workshop Booking
+
+A workshop registration API built step by step with Java and Spring Boot.
+
+The goal is to let participants browse workshops and register for available seats, while keeping registrations within each workshop's capacity.
+
+## Technology Stack
+
+- Java 25
+- Spring Boot 4.2.0
+- Maven
+
+## Requirements
+
+- JDK 25
+- Git
+
+The project includes the Maven Wrapper.
+
+## Run the Tests
+
+```bash
+./mvnw test
+```
+
+## Run the Application
+
+```bash
+./mvnw spring-boot:run
+```
+
+The application starts on port 8080 by default.
