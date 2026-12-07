@@ -1,4 +1,4 @@
-package com.enesincekara.workshopbooking.workshop.api;
+package com.enesincekara.workshopbooking.api;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,26 +14,31 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
-class WorkshopControllerTest {
+class ScheduleApiControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
 
     @Test
-    void listsSoldOutWorkshops() throws Exception {
+    void returnsConferenceSchedule() throws Exception {
         mockMvc.perform(
-                        get("/api/workshops")
+                        get("/api/schedule")
                                 .accept(MediaType.APPLICATION_JSON)
                 )
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(
                         MediaType.APPLICATION_JSON
                 ))
-                .andExpect(jsonPath("$").isArray())
-                .andExpect(jsonPath("$[0].id").value(1))
-                .andExpect(jsonPath("$[0].title")
-                        .value("PostgreSQL Query Plans"))
-                .andExpect(jsonPath("$[0].capacity").value(12))
-                .andExpect(jsonPath("$[0].remainingSeats").value(0));
+                .andExpect(jsonPath("$.conference")
+                        .value("VegaCon 2027"))
+                .andExpect(jsonPath("$.sessions").isArray())
+                .andExpect(jsonPath("$.sessions[0].title")
+                        .value("Building APIs with Spring Boot"))
+                .andExpect(jsonPath("$.sessions[0].speaker")
+                        .value("Enes Incekara"))
+                .andExpect(jsonPath("$.sessions[0].room")
+                        .value("Main Hall"))
+                .andExpect(jsonPath("$.sessions[0].startsAt")
+                        .value("2027-06-09T10:00:00"));
     }
 }
