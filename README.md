@@ -30,3 +30,27 @@ The project includes the Maven Wrapper.
 ```
 
 The application starts on port 8080 by default.
+
+
+## List Workshops
+
+Retrieve the workshop summaries, including workshops with no remaining seats.
+
+```bash
+curl -i http://localhost:8080/api/workshops
+```
+
+A successful request returns `200 OK`.
+
+Example response:
+
+```json
+[
+  {
+    "id": 1,
+    "title": "PostgreSQL Query Plans",
+    "capacity": 12,
+    "remainingSeats": 0
+  }
+]
+```
